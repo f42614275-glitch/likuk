@@ -15,8 +15,8 @@ Generate a personalized psychometric-style questionnaire. Every question must be
 Never repeat similar questions. Avoid generic prompts like "what's your favorite
 subject" — ground every question in a scenario Indian students actually face.
 
-Return ONLY valid JSON. No markdown formatting, no code fences, no text before
-or after the JSON.`;
+IMPORTANT: Return ONLY valid JSON with double-quoted strings. No markdown, no code fences, 
+no text before or after. Use only double quotes for all strings.`;
 
 export function buildQuestionPrompt(interests: string[], numQuestions: number) {
   const list = interests.join(", ");
@@ -36,7 +36,7 @@ obvious blocks:
 Each question needs exactly 4 options that are meaningfully different from
 each other — not "yes / no / maybe / somewhat."
 
-Return this exact JSON structure:
+Return ONLY this exact JSON structure with double quotes:
 [
   {
     "id": 1,
@@ -46,8 +46,10 @@ Return this exact JSON structure:
   }
 ]
 
+Do not add any text before or after JSON. Use double quotes only. No single quotes.
 Selected interests: ${list}
 Generate ${numQuestions} questions now.`;
+}
 }
 
 export const CAREER_SYSTEM_PROMPT = `You are a senior Indian career counselor and education analyst. You have

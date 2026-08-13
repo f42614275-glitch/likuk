@@ -29,12 +29,30 @@ export function getGeminiApiKey(): string | undefined {
 
 /** Strips markdown fences and parses the model's JSON output. */
 export function parseModelJson<T = unknown>(raw: string): T {
-  const cleaned = raw
+  let cleaned = raw
     .replace(/```json/gi, "")
     .replace(/```/g, "")
     .trim();
+  
   const start = cleaned.search(/[[{]/);
   const end = Math.max(cleaned.lastIndexOf("}"), cleaned.lastIndexOf("]"));
-  const slice = start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned;
-  return JSON.parse(slice) as T;
+  let slice = start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned;
+  
+  try {
+    return JSON.parse(slice) as T;
+  } catch (e) {
+    // Handle single quotes by replacing them with double quotes (but be careful with apostrophes)
+    // This is a best-effort attempt
+    slice = slice
+      .replace(/'/g, '"')  // Replace all single quotes with double quotes
+      .replace(/,\s*}/g, "}") // Remove trailing commas before }
+      .replace(/,\s*\]/g, "]"); // Remove trailing commas before ]
+    
+    try {
+      return JSON.parse(slice) as T;
+    } catch (retryError) {
+      console.error("Failed to parse JSON response:", slice);
+      throw new Error(`Invalid JSON from model at position ${(e as any).message}: ${slice.substring(Math.max(0, slice.length - 200))}`);
+    }
+  }
 }
