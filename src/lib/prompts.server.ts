@@ -50,7 +50,6 @@ Do not add any text before or after JSON. Use double quotes only. No single quot
 Selected interests: ${list}
 Generate ${numQuestions} questions now.`;
 }
-}
 
 export const CAREER_SYSTEM_PROMPT = `You are a senior Indian career counselor and education analyst. You have
 guided thousands of Indian 12th-grade students into careers and colleges
