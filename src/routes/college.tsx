@@ -12,13 +12,13 @@ import type { CollegeResult } from "@/lib/careercompass.schemas";
 export const Route = createFileRoute("/college")({
   head: () => ({
     meta: [
-      { title: "Dream College Analyzer — CareerCompass India" },
+      { title: "Dream College Analyzer — NAAM NAHI PATA" },
       {
         name: "description",
         content:
           "See the real cutoff students report for your dream Indian college, your honest gap, a 4-phase roadmap and solid backups.",
       },
-      { property: "og:title", content: "Dream College Analyzer — CareerCompass India" },
+      { property: "og:title", content: "Dream College Analyzer — NAAM NAHI PATA" },
       {
         property: "og:description",
         content: "Real cutoffs, honest gap analysis and a personalized admission roadmap.",

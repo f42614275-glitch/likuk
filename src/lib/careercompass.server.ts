@@ -1,11 +1,9 @@
 import { generateText } from "ai";
 
 import {
-  createLovableAiGatewayProvider,
   createGeminiProvider,
   getGeminiApiKey,
   parseModelJson,
-  requireLovableApiKey,
 } from "./ai-gateway.server";
 
 export const FAST_MODEL = "google/gemini-3.1-flash-lite";
@@ -24,24 +22,13 @@ export async function generateJson<T>(params: {
   temperature: number;
 }): Promise<T> {
   const geminiKey = getGeminiApiKey();
-  if (geminiKey) {
-    try {
-      const gemini = createGeminiProvider(geminiKey);
-      const direct = await generateText({
-        model: gemini(DIRECT_GEMINI_MODEL[params.model] ?? "gemini-flash-latest"),
-        system: params.system,
-        prompt: params.prompt,
-        temperature: params.temperature,
-      });
-      return parseModelJson<T>(direct.text);
-    } catch (error) {
-      console.error("Direct Gemini call failed, falling back to Lovable AI:", error);
-    }
+  if (!geminiKey) {
+    throw new Error("Gemini API key is required. Set GEMINI_API_KEY environment variable.");
   }
-
-  const gateway = createLovableAiGatewayProvider(requireLovableApiKey());
+  
+  const gemini = createGeminiProvider(geminiKey);
   const result = await generateText({
-    model: gateway(params.model),
+    model: gemini(DIRECT_GEMINI_MODEL[params.model] ?? "gemini-flash-latest"),
     system: params.system,
     prompt: params.prompt,
     temperature: params.temperature,

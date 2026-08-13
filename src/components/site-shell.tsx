@@ -38,7 +38,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border/70">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>CareerCompass India — guidance written the way a good senior would give it.</p>
+        <p>NAAM NAHI PATA — guidance written the way a good senior would give it.</p>
         <p>Answers are researched live; always verify against official sources.</p>
       </div>
     </footer>

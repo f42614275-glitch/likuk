@@ -8,15 +8,13 @@ export type WebFinding = {
 };
 
 function headers() {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
   const firecrawlKey = process.env["FIRECRAWL_API_KEY"];
-  if (!lovableKey || !firecrawlKey) {
-    throw new Error("Web research is not configured yet (missing Firecrawl connection).");
+  if (!firecrawlKey) {
+    throw new Error("Web research is not configured yet (missing FIRECRAWL_API_KEY).");
   }
   return {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${lovableKey}`,
-    "X-Connection-Api-Key": firecrawlKey,
+    "Authorization": `Bearer ${firecrawlKey}`,
   };
 }
 

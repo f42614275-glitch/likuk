@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CareerCompass India — Honest AI career guidance after 12th" },
+      { title: "NAAM NAHI PATA — Honest AI career guidance after 12th" },
       {
         name: "description",
         content:
           "Find the career that actually fits you and get a real admission roadmap for your dream Indian college. Built for 12th-grade students.",
       },
-      { property: "og:title", content: "CareerCompass India — Honest AI career guidance after 12th" },
+      { property: "og:title", content: "NAAM NAHI PATA — Honest AI career guidance after 12th" },
       {
         property: "og:description",
         content:

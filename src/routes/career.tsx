@@ -12,13 +12,13 @@ import type { CareerResult, Question } from "@/lib/careercompass.schemas";
 export const Route = createFileRoute("/career")({
   head: () => ({
     meta: [
-      { title: "AI Career Finder — CareerCompass India" },
+      { title: "AI Career Finder — NAAM NAHI PATA" },
       {
         name: "description",
         content:
           "Answer an Indian-context psychometric quiz and get two honest career matches with real INR salaries, colleges near you and next steps.",
       },
-      { property: "og:title", content: "AI Career Finder — CareerCompass India" },
+      { property: "og:title", content: "AI Career Finder — NAAM NAHI PATA" },
       {
         property: "og:description",
         content: "Two honest career matches with real INR salaries and colleges near your city.",

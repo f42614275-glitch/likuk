@@ -83,8 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "AI career guidance for Indian 12th-grade students: honest career matches and dream-college admission roadmaps.",
       },
-      { name: "author", content: "CareerCompass India" },
-      { property: "og:title", content: "CareerCompass India" },
+      { name: "author", content: "NAAM NAHI PATA" },
+      { property: "og:title", content: "NAAM NAHI PATA" },
       {
         property: "og:description",
         content:
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/956.jpeg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,
