@@ -52,7 +52,6 @@ function CareerPage() {
   const [interests, setInterests] = useState<string[]>([]);
   const [customInterest, setCustomInterest] = useState("");
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [quizSessionId, setQuizSessionId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [current, setCurrent] = useState(0);
   const [city, setCity] = useState("");
@@ -80,7 +79,6 @@ function CareerPage() {
     try {
       const res = await runGenerate({ data: { interests, numQuestions: 12 } });
       setQuestions(res.questions);
-      setQuizSessionId(res.quizSessionId);
       setStage("quiz");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not generate your questions.");
@@ -103,7 +101,7 @@ function CareerPage() {
     try {
       const payload = questions.map((q) => ({ q: q.q, a: answers[q.id] ?? "Skipped" }));
       const res = await runAnalyze({
-        data: { quizSessionId, interests, city, answers: payload },
+        data: { interests, city, answers: payload },
       });
       setResult(res);
       setStage("result");

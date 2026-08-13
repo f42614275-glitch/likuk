@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { CareerResultSchema, CollegeResultSchema, QuestionsSchema } from "./careercompass.schemas";
-import { FAST_MODEL, MAIN_MODEL, generateJson, insertRow } from "./careercompass.server";
+import { FAST_MODEL, MAIN_MODEL, generateJson } from "./careercompass.server";
 import {
   firecrawlScrapeMany,
   firecrawlSearchMany,
@@ -34,16 +34,10 @@ export const generateQuestions = createServerFn({ method: "POST" })
     });
     const questions = QuestionsSchema.parse(raw);
 
-    const quizSessionId = await insertRow("quiz_sessions", {
-      interests: data.interests,
-      questions,
-    });
-
-    return { quizSessionId, questions };
+    return { questions };
   });
 
 const AnalyzeCareerInput = z.object({
-  quizSessionId: z.string().nullable().optional(),
   interests: z.array(z.string().min(1)).min(1),
   city: z.string().min(1).max(80),
   answers: z.array(z.object({ q: z.string(), a: z.string() })).min(4),
@@ -88,14 +82,6 @@ export const analyzeCareer = createServerFn({ method: "POST" })
       temperature: 0.25,
     });
     const result = CareerResultSchema.parse(raw);
-
-    if (data.quizSessionId) {
-      await insertRow("career_results", {
-        quiz_session_id: data.quizSessionId,
-        result_json: result,
-      });
-    }
-
     return result;
   });
 

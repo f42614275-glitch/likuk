@@ -34,20 +34,6 @@ export async function generateJson<T>(params: {
     temperature: params.temperature,
   });
   return parseModelJson<T>(result.text);
-}
-
-export async function insertRow(table: string, row: Record<string, unknown>) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const client = supabaseAdmin as unknown as {
-    from: (t: string) => {
-      insert: (r: Record<string, unknown>) => {
-        select: (c: string) => {
-          single: () => Promise<{ data: { id: string } | null; error: { message: string } | null }>;
-        };
-      };
-    };
-  };
-  const { data, error } = await client
     .from(table)
     .insert(row)
     .select("id")
