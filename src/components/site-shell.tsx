@@ -5,9 +5,9 @@ export function Wordmark() {
   return (
     <Link to="/" className="group inline-flex items-baseline gap-2">
       <span className="font-display text-[1.0625rem] font-medium tracking-tight">
-        CareerCompass
+        NAAM NAHI PATA
       </span>
-      <span className="eyebrow text-primary">India</span>
+      <span className="eyebrow text-primary">TBD</span>
     </Link>
   );
 }
