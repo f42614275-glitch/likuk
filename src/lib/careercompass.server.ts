@@ -34,13 +34,4 @@ export async function generateJson<T>(params: {
     temperature: params.temperature,
   });
   return parseModelJson<T>(result.text);
-    .from(table)
-    .insert(row)
-    .select("id")
-    .single();
-  if (error) {
-    console.error(`Failed to insert into ${table}:`, error.message);
-    return null;
-  }
-  return data?.id ?? null;
 }
